@@ -1,25 +1,34 @@
 {
-  "name": "umair_ahmed",
-  "version": "1.0.5",
-  "description": "A personal card for Umair Ahmed",
-  "main": "card.js",
+  "author": "Umair Ahmed",
   "bin": {
-    "umair_ahmed": "./build/card.js"
+    "umair_ahmed": "card.js"
+  },
+  "description": "Umair Ahmed's terminal card \u2014 run it with npx or bunx",
+  "engines": {
+    "node": ">=18"
+  },
+  "files": [
+    "card.js",
+    "README.md"
+  ],
+  "homepage": "https://umair.dev",
+  "keywords": [
+    "card",
+    "terminal",
+    "portfolio",
+    "umair"
+  ],
+  "license": "MIT",
+  "name": "umair_ahmed",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ahmedu007/cli-businesscard.git"
   },
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "build": "babel card.js --out-dir build --no-comments"
+    "build:binaries": "for t in bun-linux-x64 bun-linux-arm64 bun-darwin-x64 bun-darwin-arm64 bun-windows-x64; do bun build --compile --minify --target=$t card.js --outfile dist/umair_ahmed-$t; done",
+    "build:binary": "bun build --compile --minify card.js --outfile umair_ahmed",
+    "start": "node card.js"
   },
-  "author": "Umair Ahmed",
-  "license": "MIT",
-  "dependencies": {
-    "boxen": "^3.2.0",
-    "chalk": "^2.4.1"
-  },
-  "devDependencies": {
-    "@babel/cli": "^7.4.4",
-    "@babel/core": "^7.4.4",
-    "@babel/preset-env": "^7.4.4",
-    "@babel/preset-react": "^7.0.0"
-  }
+  "type": "module",
+  "version": "2.0.2"
 }
